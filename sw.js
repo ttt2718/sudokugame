@@ -14,6 +14,7 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url)
   url.search=''
+  url.hash=''
   if(event.request.method!=='GET'||!assets.includes(url.href)) return
   event.respondWith(caches.open(version).then(async cache=>(await cache.match(url.href)) || fetch(event.request)))
 })
