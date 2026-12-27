@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/engine.mjs && node tests/import.mjs && node tests/pool.mjs && node tests/game.mjs",
+    "test": "node tests/engine.mjs && node tests/import.mjs && node tests/pool.mjs && node tests/game.mjs && node tests/fish.mjs && node tests/chains.mjs && node tests/als.mjs && node tests/nets.mjs && node tests/drills.mjs",
     "start": "python3 -m http.server 8080 --bind 127.0.0.1"
   }
 }

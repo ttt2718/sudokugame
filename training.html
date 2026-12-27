@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>专项训练 · 九格数独</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./drill.css">
+  <script>
+    let pref
+    try {pref=localStorage.getItem('jiuge:theme')} catch {}
+    document.documentElement.dataset.theme=pref||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
+  </script>
+</head>
+<body>
+<header><div class="top">
+  <a class="back" id="return" href="./" aria-label="返回数独"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg><span id="backText">数独</span></a>
+  <h1>专项训练</h1><button id="mix">混合盲练</button>
+</div></header>
+<main id="courses">
+  <div class="overall">
+    <p><b id="earned"></b> <span id="total"></span> <span id="assisted"></span></p>
+    <button id="review">待复习</button>
+    <progress id="progress" value="0" max="1"></progress>
+  </div>
+  <div class="tabs" id="groups"></div>
+  <div id="catalog"></div>
+  <p class="tip">选一道题，找出一个能用指定技巧删除的候选数。混合盲练会隐藏技巧名。蓝色勾号表示独立完成，橙色标记表示可再练一次。</p>
+</main>
+<main id="room" hidden>
+  <section id="surface">
+    <div class="drillHeading">
+      <div><h2 id="tech"></h2><p id="english"></p></div>
+      <button id="another">换一题</button>
+    </div>
+    <div id="diagram">
+      <div class="ruler" id="cols" aria-hidden="true"></div>
+      <div class="ruler" id="rows" aria-hidden="true"></div>
+      <div class="board" id="exercise" aria-label="训练盘面"></div>
+      <svg viewBox="0 0 900 900" id="links" aria-hidden="true"></svg>
+    </div>
+    <div id="filter"><span>高亮</span></div>
+  </section>
+  <section id="lesson">
+    <div id="task">
+      <p id="prompt">先点一个空格，再选一个可删的候选数。</p>
+      <div id="choices" aria-label="选择要排除的候选数"></div>
+      <div id="answerButtons">
+        <button class="soft" id="clue">提示</button>
+        <button class="primary" id="check" disabled>检查</button>
+      </div>
+      <p role="status" id="feedback"></p>
+      <div id="help" hidden></div>
+      <div class="details"><button id="why">技巧原理</button><button id="show">直接看解析</button></div>
+      <p id="principle" hidden></p>
+    </div>
+    <div id="solution" hidden>
+      <div class="row"><strong id="message"></strong><span id="stepIndex"></span></div>
+      <p id="words" aria-live="polite"></p>
+      <div class="pager"><button id="previous">上一步</button><button id="forward">下一步</button></div>
+      <div id="finish"><button id="retry" class="soft">重练</button><button id="nextDrill" class="primary">下一题</button></div>
+    </div>
+    <div id="legend"></div>
+  </section>
+</main>
+<script type="module" src="./training.js"></script>
+</body></html>
